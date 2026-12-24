@@ -1,0 +1,13 @@
+{
+  "name": "lista-zakupow-e2e",
+  "version": "1.0.0",
+  "description": "Testy systemowe (E2E) aplikacji Lista Zakupów w Playwright",
+  "private": true,
+  "scripts": {
+    "test": "playwright test",
+    "test:headed": "playwright test --headed"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.49.1"
+  }
+}

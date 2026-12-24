@@ -1,0 +1,1190 @@
+<!doctype html>
+<html lang="pl">
+<head>
+  <meta charset="UTF-8" />
+  <title>Testowanie Oprogramowania – Raport z Testów (Kacper Drożdż)</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      font-family: "Liberation Sans", Arial, Helvetica, sans-serif;
+      font-size: 9.8pt;
+      line-height: 1.42;
+      color: #111111;
+      margin: 0;
+      padding: 0;
+      background: #ffffff;
+    }
+    h1.doc-title {
+      font-size: 20pt;
+      font-weight: 700;
+      margin: 0 0 6pt 0;
+      color: #111111;
+    }
+    p.doc-subtitle {
+      font-size: 11.5pt;
+      margin: 0 0 10pt 0;
+      color: #333333;
+    }
+    h1.section-title {
+      font-size: 16pt;
+      font-weight: 700;
+      margin: 22pt 0 10pt 0;
+      padding-bottom: 3pt;
+      border-bottom: 1.5px solid #222222;
+      break-after: avoid;
+      page-break-after: avoid;
+    }
+    h2 {
+      font-size: 12.5pt;
+      font-weight: 700;
+      margin: 15pt 0 6pt 0;
+      color: #111111;
+      break-after: avoid;
+      page-break-after: avoid;
+    }
+    h3 {
+      font-size: 10.6pt;
+      font-weight: 700;
+      margin: 11pt 0 4pt 0;
+      color: #222222;
+      break-after: avoid;
+      page-break-after: avoid;
+    }
+    p {
+      margin: 0 0 6pt 0;
+      text-align: left;
+    }
+    ul, ol {
+      margin: 3pt 0 7pt 0;
+      padding-left: 18pt;
+    }
+    li {
+      margin-bottom: 2.5pt;
+    }
+    code {
+      font-family: "DejaVu Sans Mono", "Liberation Mono", monospace;
+      font-size: 8.6pt;
+      background: #f4f4f4;
+      padding: 0.5pt 3pt;
+      border-radius: 2pt;
+    }
+    pre {
+      font-family: "DejaVu Sans Mono", "Liberation Mono", monospace;
+      font-size: 8.4pt;
+      background: #f6f6f6;
+      border: 1px solid #cccccc;
+      padding: 7pt 9pt;
+      margin: 5pt 0 9pt 0;
+      white-space: pre-wrap;
+      word-break: break-word;
+      break-inside: avoid;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 5pt 0 11pt 0;
+      font-size: 8.9pt;
+      break-inside: avoid;
+      page-break-inside: avoid;
+    }
+    table.allow-break {
+      break-inside: auto;
+      page-break-inside: auto;
+    }
+    table.allow-break tr {
+      break-inside: avoid;
+      page-break-inside: avoid;
+    }
+    th, td {
+      border: 1px solid #222222;
+      padding: 4.5pt 6pt;
+      vertical-align: top;
+      text-align: left;
+    }
+    th {
+      background: #f2f2f2;
+      font-weight: 700;
+    }
+    td.label-col {
+      width: 24%;
+      font-weight: 700;
+      background: #fafafa;
+    }
+    .tc-item-title {
+      font-size: 9.6pt;
+      margin: 8pt 0 2pt 0;
+      font-weight: 400;
+      break-after: avoid;
+      page-break-after: avoid;
+    }
+    .tc-header {
+      font-size: 10.5pt;
+      font-weight: 700;
+      margin: 12pt 0 3pt 0;
+      break-after: avoid;
+      page-break-after: avoid;
+    }
+    .tc-block {
+      break-inside: avoid;
+      page-break-inside: avoid;
+      margin-bottom: 12pt;
+    }
+    .tc-block table {
+      margin: 0 0 4pt 0;
+      font-size: 8.5pt;
+    }
+    .tc-block th, .tc-block td {
+      padding: 3.5pt 5pt;
+    }
+    .meta-table td {
+      padding: 4.5pt 7pt;
+      font-size: 9.3pt;
+    }
+    .chart-block {
+      margin: 6pt 0 11pt 0;
+      break-inside: avoid;
+      page-break-inside: avoid;
+    }
+    .chart-block h3 {
+      margin: 0 0 3pt 0;
+      font-size: 10pt;
+    }
+    .chart-block img {
+      max-width: 100%;
+      max-height: 102mm;
+      width: auto;
+      height: auto;
+      border: 1px solid #d4d4d4;
+      display: block;
+      margin: 0 auto;
+    }
+    .coverage-img {
+      width: 100%;
+      max-width: 100%;
+      border: 1px solid #d4d4d4;
+      margin: 6pt 0 8pt 0;
+      display: block;
+    }
+    .zap-img {
+      max-width: 100%;
+      max-height: 170mm;
+      width: auto;
+      height: auto;
+      border: 1px solid #d4d4d4;
+      margin: 5pt auto 8pt auto;
+      display: block;
+    }
+    .page-break {
+      page-break-before: always;
+      break-before: page;
+    }
+    .num {
+      text-align: right;
+      white-space: nowrap;
+    }
+    .caption {
+      font-size: 8.4pt;
+      color: #444444;
+      margin-top: 2pt;
+    }
+    .toc-list {
+      list-style: none;
+      padding-left: 0;
+      margin: 8pt 0 0 0;
+    }
+    .toc-list li {
+      padding: 2pt 0;
+      font-size: 10pt;
+    }
+    .small-table {
+      font-size: 8.4pt;
+    }
+    .small-table th, .small-table td {
+      padding: 3.5pt 4.5pt;
+    }
+    .badge-ok { font-weight: 700; color: #166534; }
+    .badge-med { font-weight: 700; color: #9a3412; }
+    .badge-low { font-weight: 700; color: #854d0e; }
+  </style>
+</head>
+<body>
+
+  <!-- STRONA TYTUŁOWA -->
+  <div style="padding-top: 30pt; padding-bottom: 18pt; border-bottom: 2px solid #222222; margin-bottom: 18pt;">
+    <p style="font-size: 10.5pt; color: #444444; margin-bottom: 14pt;">Akademia Górniczo-Hutnicza w Krakowie – Laboratorium</p>
+    <h1 class="doc-title">Testowanie Oprogramowania</h1>
+    <p class="doc-subtitle">Plan i raport końcowy z testów aplikacji webowej „Lista Zakupów”</p>
+  </div>
+
+  <table class="meta-table" style="width: 100%; margin-bottom: 18pt;">
+    <tr>
+      <td class="label-col">Autor</td>
+      <td>Kacper Drożdż</td>
+    </tr>
+    <tr>
+      <td class="label-col">Data wykonania raportu</td>
+      <td>24.12.2026</td>
+    </tr>
+    <tr>
+      <td class="label-col">Testowana aplikacja</td>
+      <td>Lista Zakupów – aplikacja webowa (<code>app/frontend</code> + <code>app/backend</code>)</td>
+    </tr>
+    <tr>
+      <td class="label-col">Zakres testów</td>
+      <td>Testy jednostkowe, integracyjne, systemowe (E2E), wydajnościowe i bezpieczeństwa</td>
+    </tr>
+    <tr>
+      <td class="label-col">Stos technologiczny</td>
+      <td>Node.js 22, Express 4, SQLite (<code>sql.js</code>), Socket.IO 4, React 18, Vite 6</td>
+    </tr>
+    <tr>
+      <td class="label-col">Repozytorium</td>
+      <td><code>KacperD03/Testowanie-Oprogramowania</code></td>
+    </tr>
+  </table>
+
+  <h2>1. Informacje ogólne, architektura i środowisko testowe</h2>
+  <p>
+    Niniejszy dokument stanowi plan oraz raport końcowy z testów przeprowadzonych dla samodzielnie wykonanej
+    aplikacji typu lista zakupów. Celem testowania było sprawdzenie poprawności działania wymagań
+    funkcjonalnych, uprawnień użytkowników, komunikacji w czasie rzeczywistym, odporności serwera API
+    na obciążenie oraz podstawowych aspektów bezpieczeństwa.
+  </p>
+
+  <h3>Zakres funkcjonalny testowanej aplikacji</h3>
+  <ul>
+    <li>Dostęp do aplikacji wyłącznie dla zalogowanych użytkowników (samodzielna rejestracja, logowanie JWT, wylogowanie).</li>
+    <li>Pełny CRUD list zakupów (tworzenie, przeglądanie, edycja, usuwanie) wraz z przypisaną sugerowaną datą wykonania zakupu i opisem.</li>
+    <li>Dodawanie produktów przez wpisanie dowolnej nazwy lub wybór z listy popularnych pozycji (m.in. chleb, mleko, woda, ser, masło, jajka).</li>
+    <li>Określanie ilości oraz jednostki/gramatury z listy dostępnych pozycji (<code>szt.</code>, <code>kg</code>, <code>g</code>, <code>l</code>, <code>ml</code>, <code>opak.</code>, <code>but.</code>, <code>pęczek</code>).</li>
+    <li>Opcjonalne dołączenie zdjęcia referencyjnego produktu (walidacja typu MIME JPEG/PNG/WEBP/GIF oraz rozmiaru do 2 MB).</li>
+    <li>Oznaczanie realizacji zakupu – wizualizowane jako przekreślona pozycja na liście (CSS <code>text-decoration: line-through</code>).</li>
+    <li>Współdzielenie listy z innymi użytkownikami: osoby współdzielące mogą zmieniać status pozycji (kupiona/niekupiona), ale nie mogą dodawać, edytować ilości ani usuwać produktów.</li>
+    <li>Natychmiastowe powiadamianie właściciela i osób współdzielących o każdej zmianie na liście (WebSocket / Socket.IO + trwały zapis w bazie).</li>
+  </ul>
+
+  <h3>Środowisko testowe i narzędzia</h3>
+  <table>
+    <thead>
+      <tr>
+        <th style="width: 24%;">Poziom / obszar</th>
+        <th style="width: 30%;">Wybrane narzędzia</th>
+        <th>Uzasadnienie i środowisko</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>Środowisko uruchomieniowe</td>
+        <td>Linux (Ubuntu 24.04), Node.js v22.23.5, npm 12.2.2, Java 21, Docker 29</td>
+        <td>Lokalne uruchamianie serwera, testów automatycznych, JMetera i kontenera OWASP ZAP bez zależności od usług chmurowych.</td>
+      </tr>
+      <tr>
+        <td>Testy jednostkowe i integracyjne (backend)</td>
+        <td>Jest 29.7.0, Supertest 7.0.0, <code>socket.io-client</code> 4.8.1</td>
+        <td>Testowanie logiki domenowej (TDD), operacji na bazie <code>sql.js</code> w pamięci (<code>:memory:</code>), warstwy REST API oraz zdarzeń Socket.IO.</td>
+      </tr>
+      <tr>
+        <td>Testy jednostkowe komponentów (frontend)</td>
+        <td>Jest 29.7.0, React Testing Library 16.1, <code>@testing-library/user-event</code></td>
+        <td>Weryfikacja zachowania komponentów React w środowisku <code>jsdom</code> z perspektywy użytkownika (bez polegania na szczegółach implementacji).</td>
+      </tr>
+      <tr>
+        <td>Testy systemowe (E2E)</td>
+        <td>Playwright 1.49.1 + Google Chrome 158</td>
+        <td>Wybrany zamiast wycofanego Protractorsa; umożliwia uruchamianie dwóch równoległych kontekstów przeglądarki w jednym teście (scenariusz czasu rzeczywistego).</td>
+      </tr>
+      <tr>
+        <td>Testy wydajnościowe</td>
+        <td>Apache JMeter 5.6.3 (tryb non-GUI)</td>
+        <td>Symulacja równoczesnego ruchu REST API z dynamicznym przekazywaniem tokenu JWT oraz identyfikatorów zasobów i generowaniem raportu HTML.</td>
+      </tr>
+      <tr>
+        <td>Testy bezpieczeństwa</td>
+        <td>OWASP ZAP 2.17.1 (Docker: <code>ghcr.io/zaproxy/zaproxy:stable</code>)</td>
+        <td>Skanowanie pasywne (<code>zap-baseline.py</code>) oraz pełne aktywne z AJAX spiderem (<code>zap-full-scan.py</code>) względem zbudowanej aplikacji produkcyjnej.</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <h3>Spis treści</h3>
+  <ul class="toc-list">
+    <li>1. Informacje ogólne, architektura i środowisko testowe</li>
+    <li>2. Testy Jednostkowe i Integracyjne (przypadki testowe, dobór danych, pokrycie kodu)</li>
+    <li>3. Testy Systemowe (E2E) – założenia, przypadki TC1–TC11, wykonanie</li>
+    <li>4. Testy Wydajnościowe – Apache JMeter, wyniki, wykresy, wnioski</li>
+    <li>5. Testy Bezpieczeństwa – OWASP ZAP, analiza alertów, rekomendacje</li>
+    <li>6. Podsumowanie i zalecenia dla zespołu deweloperskiego</li>
+  </ul>
+
+  <!-- SEKCJA 2: TESTY JEDNOSTKOWE I INTEGRACYJNE -->
+  <div class="page-break"></div>
+  <h1 class="section-title">2. Testy Jednostkowe i Integracyjne</h1>
+
+  <p>
+    Logika domenowa aplikacji (walidacja danych wejściowych, reguły uprawnień właściciela i osoby
+    współdzielącej oraz funkcje formatujące) była budowana z zachowaniem podejścia TDD (najpierw
+    przypadki testowe dla klas poprawnych i brzegowych, następnie implementacja). Poniższe zestawienie
+    opisuje testy wykonane dla warstwy domenowej, komponentów UI, bazy danych, REST API oraz
+    komunikacji w czasie rzeczywistym.
+  </p>
+
+  <h2>2.1. Testy Jednostkowe – Warstwa Domenowa</h2>
+
+  <div class="tc-item-title">1. <code>validation.js</code> – walidacja adresu e-mail i hasła</div>
+  <table>
+    <tr>
+      <td class="label-col">Warunki początkowe</td>
+      <td>Brak (czyste funkcje modułu <code>app/backend/src/domain/validation.js</code>)</td>
+    </tr>
+    <tr>
+      <td class="label-col">Procedura</td>
+      <td>
+        1. Wywołanie <code>validateEmail</code> dla poprawnego adresu z wielkimi literami i spacjami oraz dla błędnych formatów (<code>""</code>, <code>"bezmalpy.pl"</code>, <code>"a@b"</code>, <code>null</code>)<br/>
+        2. Wywołanie <code>validatePassword</code> dla długości 5 znaków (poniżej progu), dokładnie 6 znaków (wartość graniczna), pustego ciągu i 129 znaków
+      </td>
+    </tr>
+    <tr>
+      <td class="label-col">Warunki końcowe</td>
+      <td>Poprawny e-mail jest akceptowany i normalizowany do małych liter; błędne adresy są odrzucane; hasło krótsze niż 6 lub dłuższe niż 128 znaków zwraca <code>valid: false</code></td>
+    </tr>
+  </table>
+
+  <div class="tc-item-title">2. <code>validation.js</code> – walidacja rejestracji, list zakupów, produktów i plików</div>
+  <table>
+    <tr>
+      <td class="label-col">Warunki początkowe</td>
+      <td>Zdefiniowana lista dozwolonych jednostek (<code>ALLOWED_UNITS</code>) i limit zdjęcia <code>2 MB</code></td>
+    </tr>
+    <tr>
+      <td class="label-col">Procedura</td>
+      <td>
+        1. Weryfikacja <code>validateRegistration</code> dla poprawnych danych, zbyt krótkiego lub długiego imienia i różnych haseł<br/>
+        2. Weryfikacja <code>isValidIsoDate</code> oraz <code>validateListInput</code> dla dat przestępnych (<code>2024-02-29</code>) i nieistniejących (<code>2026-02-29</code>, <code>2026-02-30</code>)<br/>
+        3. Weryfikacja <code>validateItemInput</code> dla ilości całkowitych, ułamkowych (<code>1.5</code>), zera, liczb ujemnych, wartości <code>10000</code> i <code>10001</code> oraz niedozwolonej jednostki<br/>
+        4. Weryfikacja <code>validateImageFile</code> dla <code>image/png</code> (2 MB), <code>image/png</code> (2 MB + 1 B) oraz <code>text/plain</code>
+      </td>
+    </tr>
+    <tr>
+      <td class="label-col">Warunki końcowe</td>
+      <td>Wszystkie dane poprawne przechodzą walidację; wszystkie dane graniczne negatywne i niepoprawne typy plików zwracają odpowiednie błędy walidacji</td>
+    </tr>
+  </table>
+
+  <div class="tc-item-title">3. <code>permissions.js</code> – macierz uprawnień dla list współdzielonych</div>
+  <table>
+    <tr>
+      <td class="label-col">Warunki początkowe</td>
+      <td>Obiekt listy z ustawionym <code>owner_id = 1</code> oraz tablica współdzielących <code>[2, 3]</code></td>
+    </tr>
+    <tr>
+      <td class="label-col">Procedura</td>
+      <td>
+        1. Wywołanie <code>getUserRoleOnList</code> dla właściciela (<code>1</code>), osoby współdzielącej (<code>2</code>) i użytkownika obcego (<code>99</code>)<br/>
+        2. Sprawdzenie wszystkich 6 funkcji uprawnień: <code>canViewList</code>, <code>canEditList</code>, <code>canDeleteList</code>, <code>canManageItems</code>, <code>canToggleItemStatus</code>, <code>canShareList</code>
+      </td>
+    </tr>
+    <tr>
+      <td class="label-col">Warunki końcowe</td>
+      <td>Właściciel ma pełny dostęp; osoba współdzieląca może wyłącznie wyświetlać listę i zmieniać status pozycji; osoba obca nie posiada żadnych uprawnień</td>
+    </tr>
+  </table>
+
+  <div class="tc-item-title">4. <code>formatters.js</code> – formatowanie dat, postępu i ilości (frontend)</div>
+  <table>
+    <tr>
+      <td class="label-col">Warunki początkowe</td>
+      <td>Brak (czyste funkcje w <code>app/frontend/src/utils/formatters.js</code>)</td>
+    </tr>
+    <tr>
+      <td class="label-col">Procedura</td>
+      <td>
+        1. Przekształcenie daty ISO (np. <code>2026-12-15</code> &rarr; <code>15 grudnia 2026</code>)<br/>
+        2. Sprawdzenie wykrywania list po terminie względem daty referencyjnej<br/>
+        3. Wyliczenie procentu i etykiety postępu dla <code>0/0</code>, <code>2/4</code> i wartości nadmiarowej <code>5/4</code><br/>
+        4. Formatowanie ilości z polskim przecinkiem (<code>1.5</code> &rarr; <code>1,5 kg</code>)
+      </td>
+    </tr>
+    <tr>
+      <td class="label-col">Warunki końcowe</td>
+      <td>Wszystkie funkcje zwracają oczekiwane sformatowane wartości i bezpiecznie obsługują wartości puste oraz brzegowe</td>
+    </tr>
+  </table>
+
+  <h2>2.2. Testy Komponentów Interfejsu (React Testing Library)</h2>
+
+  <div class="tc-item-title">1. <code>Header.jsx</code> – pasek nawigacji, powiadomienia i wylogowanie</div>
+  <table>
+    <tr>
+      <td class="label-col">Warunki początkowe</td>
+      <td>Wyrenderowany komponent z obiektem użytkownika lub <code>user = null</code> oraz zamockowanymi callbackami</td>
+    </tr>
+    <tr>
+      <td class="label-col">Procedura</td>
+      <td>
+        1. Sprawdzenie widoczności adresu e-mail i licznika nieprzeczytanych powiadomień (<code>2</code>)<br/>
+        2. Kliknięcie przycisku powiadomień i weryfikacja wywołania <code>onMarkAllRead</code> oraz treści komunikatu<br/>
+        3. Kliknięcie przycisku „Wyloguj” i weryfikacja wywołania <code>onLogout</code><br/>
+        4. Sprawdzenie ukrycia przycisków akcji, gdy użytkownik nie jest zalogowany
+      </td>
+    </tr>
+    <tr>
+      <td class="label-col">Warunki końcowe</td>
+      <td>Wszystkie akcje wywołują odpowiednie procedury dokładnie raz, a panel dla niezalogowanego pozostaje ukryty</td>
+    </tr>
+  </table>
+
+  <div class="tc-item-title">2. <code>LoginForm.jsx</code> i <code>RegisterForm.jsx</code> – walidacja i wysyłka formularzy</div>
+  <table>
+    <tr>
+      <td class="label-col">Warunki początkowe</td>
+      <td>Wyrenderowany formularz z zamockowaną funkcją <code>onSubmit</code></td>
+    </tr>
+    <tr>
+      <td class="label-col">Procedura</td>
+      <td>
+        1. Próba wysłania pustego formularza logowania oraz formularza z samym adresem e-mail<br/>
+        2. Wprowadzenie poprawnych danych logowania i zatwierdzenie formularza<br/>
+        3. W rejestracji: wprowadzenie hasła 5-znakowego oraz niezgodnych pól „Hasło” / „Powtórz hasło”<br/>
+        4. Wprowadzenie poprawnych danych rejestracji i wysłanie
+      </td>
+    </tr>
+    <tr>
+      <td class="label-col">Warunki końcowe</td>
+      <td>Błędne dane blokują wysyłkę i wyświetlają komunikat błędu; poprawne dane przekazują znormalizowany obiekt do <code>onSubmit</code></td>
+    </tr>
+  </table>
+
+  <div class="tc-item-title">3. <code>ItemRow.jsx</code> – status realizacji, przekreślenie i uprawnienia w wierszu produktu</div>
+  <table>
+    <tr>
+      <td class="label-col">Warunki początkowe</td>
+      <td>Obiekt produktu (<code>Mleko</code>, <code>2 l</code>), warianty <code>isOwner = true</code> i <code>isOwner = false</code></td>
+    </tr>
+    <tr>
+      <td class="label-col">Procedura</td>
+      <td>
+        1. Dla właściciela: zaznaczenie checkboxa, uruchomienie trybu edycji, zmiana ilości na <code>3</code>, zapis i kliknięcie „Usuń”<br/>
+        2. Dla osoby współdzielącej z <code>purchased = true</code> i zdjęciem referencyjnym: sprawdzenie braku przycisków „Edytuj”/„Usuń”, atrybutu <code>data-purchased="true"</code> i stylu <code>text-decoration: line-through</code>
+      </td>
+    </tr>
+    <tr>
+      <td class="label-col">Warunki końcowe</td>
+      <td>Właściciel ma dostęp do pełnej edycji i usuwania; osoba współdzieląca widzi przekreśloną pozycję i miniaturę zdjęcia bez kontrolek edycyjnych</td>
+    </tr>
+  </table>
+
+  <div class="tc-item-title">4. <code>AddItemForm.jsx</code> i <code>ProtectedRoute.jsx</code></div>
+  <table>
+    <tr>
+      <td class="label-col">Warunki początkowe</td>
+      <td>Wyrenderowany formularz z listą popularnych produktów lub komponent trasy chronionej w <code>MemoryRouter</code></td>
+    </tr>
+    <tr>
+      <td class="label-col">Procedura</td>
+      <td>
+        1. Kliknięcie przycisku popularnego produktu (<code>Mleko</code>), wpisanie ilości <code>2</code>, wybór jednostki <code>l</code> i wysłanie<br/>
+        2. Walidacja pustej nazwy produktu i ilości <code>0</code><br/>
+        3. Przekierowanie niezalogowanego użytkownika z <code>/</code> na <code>/login</code> oraz renderowanie widoku chronionego dla zalogowanego
+      </td>
+    </tr>
+    <tr>
+      <td class="label-col">Warunki końcowe</td>
+      <td>Formularz przekazuje poprawny obiekt <code>FormData</code> i odrzuca błędne dane; <code>ProtectedRoute</code> skutecznie blokuje dostęp bez sesji</td>
+    </tr>
+  </table>
+
+  <h2>2.3. Testy Integracyjne – Baza Danych, REST API i Socket.IO</h2>
+
+  <div class="tc-item-title">1. Warstwa bazy danych i serwisów (<code>database.test.js</code>)</div>
+  <table>
+    <tr>
+      <td class="label-col">Warunki początkowe</td>
+      <td>Utworzona odizolowana baza SQLite w pamięci (<code>:memory:</code>) z włączonym <code>PRAGMA foreign_keys = ON</code></td>
+    </tr>
+    <tr>
+      <td class="label-col">Procedura</td>
+      <td>
+        1. Rejestracja dwóch użytkowników i próba ponownej rejestracji tym samym adresem e-mail<br/>
+        2. Utworzenie listy, udostępnienie, dodanie produktu, aktualizacja i usunięcie listy<br/>
+        3. Zmiana statusu pozycji przez współdzielącego i sprawdzenie zapisu powiadomienia dla właściciela<br/>
+        4. Próba dodania/edycji/usunięcia produktu przez współdzielącego oraz cofnięcie udostępnienia
+      </td>
+    </tr>
+    <tr>
+      <td class="label-col">Warunki końcowe</td>
+      <td>Unikalność e-maila jest wymuszana; usunięcie listy kaskadowo usuwa powiązane produkty i udostępnienia; zapisywane są powiadomienia; współdzielący nie może modyfikować struktury listy</td>
+    </tr>
+  </table>
+
+  <div class="tc-item-title">2. Warstwa REST API (<code>api.auth.test.js</code>, <code>api.lists.test.js</code>)</div>
+  <table>
+    <tr>
+      <td class="label-col">Warunki początkowe</td>
+      <td>Instancja Express utworzona przez <code>createApp</code> z tymczasowym katalogiem na przesyłane zdjęcia i trzema kontami: właściciel, współdzielący, osoba obca</td>
+    </tr>
+    <tr>
+      <td class="label-col">Procedura</td>
+      <td>
+        1. <code>POST /api/auth/register</code>, <code>GET /api/auth/me</code>, <code>POST /api/auth/login</code>, żądania bez tokenu i z błędnym JWT (<code>401</code>)<br/>
+        2. Pełny CRUD list oraz produktów z przesłaniem rzeczywistego obrazu PNG (<code>multipart/form-data</code>) i próbą przesłania pliku <code>.txt</code> (<code>400</code>)<br/>
+        3. Weryfikacja kodów HTTP dla ról: współdzielący dostaje <code>200</code> na <code>PATCH .../toggle</code> oraz <code>403</code> na <code>POST/PUT/DELETE</code> produktów i listy; osoba obca dostaje <code>403</code> na odczyt i modyfikację<br/>
+        4. Sprawdzenie endpointów <code>/api/health</code>, <code>/api/meta/products</code>, <code>/api/notifications</code> i <code>/api/notifications/read-all</code>
+      </td>
+    </tr>
+    <tr>
+      <td class="label-col">Warunki końcowe</td>
+      <td>Wszystkie endpointy zwracają poprawne kody stanu HTTP i nie ujawniają hashy haseł; przesyłanie obrazów działa poprawnie, a pliki niebędące obrazami są odrzucane</td>
+    </tr>
+  </table>
+
+  <div class="tc-item-title">3. Komunikacja w czasie rzeczywistym (<code>realtime.test.js</code>)</div>
+  <table>
+    <tr>
+      <td class="label-col">Warunki początkowe</td>
+      <td>Uruchomiony serwer HTTP + Socket.IO na losowym porcie oraz dwa uwierzytelnione klienty WebSocket (właściciel i współdzielący)</td>
+    </tr>
+    <tr>
+      <td class="label-col">Procedura</td>
+      <td>
+        1. Utworzenie listy, udostępnienie jej współdzielącemu i dodanie produktu <code>Jajka</code><br/>
+        2. Wykonanie żądania <code>PATCH /api/lists/:id/items/:itemId/toggle</code> przez współdzielącego<br/>
+        3. Oczekiwanie na zdarzenia <code>notification:new</code> oraz <code>list:changed</code> po stronie właściciela (timeout 3 s)<br/>
+        4. Próba połączenia gniazda Socket.IO bez tokenu JWT
+      </td>
+    </tr>
+    <tr>
+      <td class="label-col">Warunki końcowe</td>
+      <td>Właściciel natychmiast otrzymuje zdarzenia <code>notification:new</code> i <code>list:changed</code> z nazwą produktu i wykonawcy; nieautoryzowane połączenie zostaje odrzucone z błędem tokenu</td>
+    </tr>
+  </table>
+
+  <h2>2.4. Zestaw danych do testów integracyjnych i wyjaśnienie jego doboru</h2>
+  <table>
+    <thead>
+      <tr>
+        <th style="width: 24%;">Kategoria danych</th>
+        <th style="width: 34%;">Użyte wartości</th>
+        <th>Uzasadnienie doboru</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>Konta i role</td>
+        <td>3 konta: <code>owner@test.pl</code>, <code>shared@test.pl</code>, <code>stranger@test.pl</code></td>
+        <td>Minimalny zbiór pozwalający pokryć wszystkie trzy klasy uprawnień: właściciel, osoba współdzieląca oraz użytkownik niepowiązany z listą.</td>
+      </tr>
+      <tr>
+        <td>Hasła (wartości graniczne)</td>
+        <td><code>12345</code> (5 znaków), <code>123456</code> (6 znaków), 129 znaków</td>
+        <td>Sprawdzenie dokładnej granicy minimalnej (5 vs 6 znaków) i maksymalnej (128 vs 129 znaków) polityki haseł.</td>
+      </tr>
+      <tr>
+        <td>Daty kalendarzowe</td>
+        <td><code>2024-02-29</code> (poprawna), <code>2026-02-29</code> i <code>2026-02-30</code> (błędne)</td>
+        <td>Wykrycie błędów w samej walidacji wyrażeniem regularnym (rok przestępny vs nieprzestępny).</td>
+      </tr>
+      <tr>
+        <td>Ilości i jednostki</td>
+        <td><code>0</code>, <code>-2</code>, <code>1.5 kg</code>, <code>250 g</code>, <code>10000</code>, <code>10001</code>, jednostka <code>tuzin</code></td>
+        <td>Pokrycie klas równoważności dla liczb całkowitych, ułamkowych (np. owoce na wagę), wartości niedodatnich i ograniczeń zakresu.</td>
+      </tr>
+      <tr>
+        <td>Załączniki (pliki)</td>
+        <td>Bufor poprawnego pliku PNG 1&times;1 px oraz plik <code>note.txt</code> (<code>text/plain</code>)</td>
+        <td>Weryfikacja pozytywnej ścieżki uploadu i serwowania z <code>/uploads</code> oraz negatywnej ścieżki filtrowania typu MIME.</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <h2>2.5. Metoda uruchamiania testów jednostkowych i integracyjnych</h2>
+  <h3>Wymagania dla środowiska</h3>
+  <ul>
+    <li>Zainstalowany Node.js (wersja &ge; 18, testowano na v22.23.5) wraz z <code>npm</code>.</li>
+    <li>Lokalna kopia repozytorium projektu.</li>
+  </ul>
+  <h3>Procedura testowania</h3>
+  <pre>npm --prefix app/backend install
+npm --prefix app/frontend install
+
+# Uruchomienie wszystkich testów jednostkowych i integracyjnych
+npm --prefix app test
+
+# Uruchomienie z generowaniem raportu pokrycia kodu
+npm --prefix app run test:coverage</pre>
+
+  <h2>2.6. Pokrycie kodu testami</h2>
+  <p>
+    Wyniki obu zestawów testów (<strong>42/42</strong> testów backendu oraz <strong>16/16</strong>
+    testów frontendu – łącznie <strong>58/58 zaliczonych</strong>) połączono w jeden zbiorczy raport
+    HTML umieszczony w katalogu <code>Raport_z_Testowania/coverage/index.html</code>.
+  </p>
+
+  <img src="screenshots/coverage.png" alt="Raport pokrycia kodu testami" class="coverage-img" />
+
+  <table>
+    <thead>
+      <tr>
+        <th>Zakres</th>
+        <th class="num">Testy</th>
+        <th class="num">Statements</th>
+        <th class="num">Branches</th>
+        <th class="num">Functions</th>
+        <th class="num">Lines</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>Backend (<code>src/**/*.js</code> bez <code>server.js</code>)</td>
+        <td class="num">42 / 42</td>
+        <td class="num">87,92% (517/588)</td>
+        <td class="num">74,24% (245/330)</td>
+        <td class="num">92,30% (84/91)</td>
+        <td class="num">88,10% (511/580)</td>
+      </tr>
+      <tr>
+        <td>Frontend (<code>utils/</code>, <code>components/</code>)</td>
+        <td class="num">16 / 16</td>
+        <td class="num">74,33% (139/187)</td>
+        <td class="num">65,89% (114/173)</td>
+        <td class="num">68,75% (33/48)</td>
+        <td class="num">75,13% (136/181)</td>
+      </tr>
+      <tr>
+        <th>Łącznie (raport zbiorczy)</th>
+        <th class="num">58 / 58</th>
+        <th class="num">84,64% (656/775)</th>
+        <th class="num">71,37% (359/503)</th>
+        <th class="num">84,17% (117/139)</th>
+        <th class="num">85,01% (647/761)</th>
+      </tr>
+    </tbody>
+  </table>
+  <p class="caption">
+    Poziom pokrycia linii wynosi 85,01%. Niepokryte fragmenty dotyczą głównie komponentów pomocniczych
+    UI (<code>ShareModal</code>, <code>ShoppingListCard</code>) oraz obsługi rzadkich ścieżek błędów
+    serwera – logika stron i przepływów użytkownika została dodatkowo pokryta testami systemowymi E2E.
+  </p>
+
+  <!-- SEKCJA 3: TESTY SYSTEMOWE -->
+  <div class="page-break"></div>
+  <h1 class="section-title">3. Testy Systemowe (E2E)</h1>
+
+  <h2>3.1. Terminologia, założenia i uzasadnienie doboru danych</h2>
+  <ul>
+    <li>Aplikacja uruchamiana jest w trybie produkcyjnym (zbudowany frontend React + backend Express) pod adresem <code>http://127.0.0.1:3001</code>.</li>
+    <li>Przed uruchomieniem zestawu testów tworzona jest czysta tymczasowa baza danych (<code>/tmp/e2e-shopping.db</code>) oraz katalog na pliki (<code>/tmp/e2e-shopping-uploads</code>).</li>
+    <li>Do automatyzacji wybrano <strong>Playwright</strong> (zamiast wycofanego Protractorsa), ponieważ natywnie obsługuje uruchamianie dwóch równoległych kontekstów przeglądarki w jednym scenariuszu – jest to niezbędne do realnej weryfikacji powiadomień WebSocket w <code>TC9</code>.</li>
+    <li><strong>Dobór danych testowych:</strong> używane są unikalne adresy e-mail generowane ze znacznikiem czasu (<code>kacper.e2e.&lt;ts&gt;@example.com</code> i <code>anna.e2e.&lt;ts&gt;@example.com</code>) dla zachowania niezależności uruchomień, zestaw haseł poprawnych (<code>Password123!</code>) i granicznie niepoprawnych (<code>12345</code>), produkty popularne (<code>Chleb</code>) oraz własne (<code>Oliwa z oliwek</code>) w różnych jednostkach (<code>szt.</code>, <code>ml</code>) oraz minimalny poprawny obraz PNG (1&times;1 px) do weryfikacji uploadu.</li>
+  </ul>
+
+  <h2>3.2. Lista przypadków testowych</h2>
+  <ul>
+    <li><strong>TC1:</strong> Przekierowanie niezalogowanego użytkownika i wyświetlenie strony logowania</li>
+    <li><strong>TC2:</strong> Rejestracja nowego użytkownika w systemie</li>
+    <li><strong>TC3:</strong> Odrzucenie rejestracji z niepoprawnymi danymi (krótkie hasło i zajęty e-mail)</li>
+    <li><strong>TC4:</strong> Logowanie i wylogowywanie użytkownika</li>
+    <li><strong>TC5:</strong> Odrzucenie logowania nieznanego użytkownika i błędnego hasła</li>
+    <li><strong>TC6:</strong> Pełny CRUD listy zakupów (utworzenie, edycja nazwy i daty, usunięcie)</li>
+    <li><strong>TC7:</strong> Dodawanie produktów – popularna pozycja, własny produkt, gramatura i zdjęcie</li>
+    <li><strong>TC8:</strong> Oznaczanie zakupu (przekreślenie), edycja oraz usunięcie produktu przez właściciela</li>
+    <li><strong>TC9:</strong> Współdzielenie listy i natychmiastowe powiadomienie właściciela w czasie rzeczywistym</li>
+    <li><strong>TC10:</strong> Blokada dodawania, edycji i usuwania produktów przez użytkownika współdzielącego</li>
+    <li><strong>TC11:</strong> Walidacja formularza dodawania produktu – pusta nazwa i niepoprawna ilość</li>
+  </ul>
+
+  <h2>3.3. Szczegółowe opisy przypadków testowych</h2>
+
+  <!-- TC1 -->
+  <div class="tc-block">
+    <div class="tc-header">TC1</div>
+    <table>
+      <tr><td class="label-col">Nazwa</td><td>TC1: Przekierowanie niezalogowanego użytkownika i wyświetlenie strony logowania</td></tr>
+      <tr><td class="label-col">Opis</td><td>Sprawdzenie, czy aplikacja jest niedostępna bez uwierzytelnienia i automatycznie przekierowuje na stronę logowania</td></tr>
+      <tr><td class="label-col">Warunki wstępne</td><td>Użytkownik nie jest zalogowany (puste <code>localStorage</code>)</td></tr>
+      <tr><td class="label-col">Dane testowe</td><td>Brak</td></tr>
+      <tr><td class="label-col">Typ testu</td><td>Pozytywny</td></tr>
+    </table>
+    <table>
+      <thead><tr><th style="width:6%;">L.P</th><th style="width:32%;">Opis kroku</th><th style="width:31%;">Oczekiwany rezultat</th><th style="width:31%;">Rzeczywisty rezultat</th></tr></thead>
+      <tbody>
+        <tr><td>1</td><td>Wejdź na stronę główną <code>http://127.0.0.1:3001/</code></td><td>Przekierowanie na adres kończący się na <code>/login</code></td><td>Nastąpiło przekierowanie na <code>/login</code></td></tr>
+        <tr><td>2</td><td>Sprawdź nagłówek i obecność formularza logowania</td><td>Widoczny nagłówek „Lista Zakupów” oraz formularz logowania</td><td>Nagłówek i formularz są widoczne</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- TC2 -->
+  <div class="tc-block">
+    <div class="tc-header">TC2</div>
+    <table>
+      <tr><td class="label-col">Nazwa</td><td>TC2: Rejestracja nowego użytkownika w systemie</td></tr>
+      <tr><td class="label-col">Opis</td><td>Weryfikacja samodzielnej rejestracji nowego konta i automatycznego zalogowania</td></tr>
+      <tr><td class="label-col">Warunki wstępne</td><td>Użytkownik nie jest zalogowany i nie posiada konta dla podanego adresu e-mail</td></tr>
+      <tr><td class="label-col">Dane testowe</td><td>Imię: <code>Kacper Drożdż</code>, e-mail: <code>kacper.e2e.&lt;ts&gt;@example.com</code>, hasło: <code>Password123!</code></td></tr>
+      <tr><td class="label-col">Typ testu</td><td>Pozytywny</td></tr>
+    </table>
+    <table>
+      <thead><tr><th style="width:6%;">L.P</th><th style="width:32%;">Opis kroku</th><th style="width:31%;">Oczekiwany rezultat</th><th style="width:31%;">Rzeczywisty rezultat</th></tr></thead>
+      <tbody>
+        <tr><td>1</td><td>Wejdź na <code>/login</code> i przełącz na zakładkę „Rejestracja”</td><td>Wyświetlony formularz rejestracji</td><td>Formularz został wyświetlony</td></tr>
+        <tr><td>2</td><td>Wypełnij imię, e-mail, hasło i powtórz hasło</td><td>Pola formularza zostają uzupełnione</td><td>Pola zostały uzupełnione</td></tr>
+        <tr><td>3</td><td>Kliknij „Zarejestruj się”</td><td>Utworzenie konta, przekierowanie na <code>/</code> i wyświetlenie e-maila użytkownika w nagłówku</td><td>Przekierowano na <code>/</code>, e-mail widoczny w nagłówku</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- TC3 -->
+  <div class="tc-block">
+    <div class="tc-header">TC3</div>
+    <table>
+      <tr><td class="label-col">Nazwa</td><td>TC3: Odrzucenie rejestracji z niepoprawnymi danymi (krótkie hasło i zajęty e-mail)</td></tr>
+      <tr><td class="label-col">Opis</td><td>Sprawdzenie walidacji długości hasła po stronie klienta oraz odrzucania duplikatu e-maila przez API</td></tr>
+      <tr><td class="label-col">Warunki wstępne</td><td>Istnieje konto utworzone w TC2; użytkownik nie jest zalogowany</td></tr>
+      <tr><td class="label-col">Dane testowe</td><td>Krótkie hasło: <code>12345</code>; istniejący e-mail: <code>kacper.e2e.&lt;ts&gt;@example.com</code></td></tr>
+      <tr><td class="label-col">Typ testu</td><td>Negatywny</td></tr>
+    </table>
+    <table>
+      <thead><tr><th style="width:6%;">L.P</th><th style="width:32%;">Opis kroku</th><th style="width:31%;">Oczekiwany rezultat</th><th style="width:31%;">Rzeczywisty rezultat</th></tr></thead>
+      <tbody>
+        <tr><td>1</td><td>Otwórz zakładkę „Rejestracja” i wpisz hasło <code>12345</code></td><td>Rejestracja zostaje zablokowana</td><td>Wyświetlony komunikat o wymogu 6 znaków</td></tr>
+        <tr><td>2</td><td>Wpisz istniejący e-mail z TC2 i poprawne hasło, kliknij „Zarejestruj się”</td><td>Serwer odrzuca rejestrację komunikatem o istniejącym koncie</td><td>Wyświetlony komunikat „już istnieje”</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- TC4 -->
+  <div class="tc-block">
+    <div class="tc-header">TC4</div>
+    <table>
+      <tr><td class="label-col">Nazwa</td><td>TC4: Logowanie i wylogowywanie użytkownika</td></tr>
+      <tr><td class="label-col">Opis</td><td>Sprawdzenie poprawnego logowania oraz zakończenia sesji przyciskiem „Wyloguj”</td></tr>
+      <tr><td class="label-col">Warunki wstępne</td><td>Użytkownik posiada aktywne konto w systemie i nie jest zalogowany</td></tr>
+      <tr><td class="label-col">Dane testowe</td><td>E-mail i hasło konta właściciela z TC2</td></tr>
+      <tr><td class="label-col">Typ testu</td><td>Pozytywny</td></tr>
+    </table>
+    <table>
+      <thead><tr><th style="width:6%;">L.P</th><th style="width:32%;">Opis kroku</th><th style="width:31%;">Oczekiwany rezultat</th><th style="width:31%;">Rzeczywisty rezultat</th></tr></thead>
+      <tbody>
+        <tr><td>1</td><td>Na stronie <code>/login</code> wpisz poprawny e-mail i hasło, kliknij „Zaloguj się”</td><td>Zalogowanie użytkownika, widoczny adres e-mail w nagłówku</td><td>Zalogowano poprawnie, e-mail widoczny</td></tr>
+        <tr><td>2</td><td>Kliknij przycisk „Wyloguj”</td><td>Usunięcie tokenu i przekierowanie na <code>/login</code></td><td>Użytkownik został przekierowany na <code>/login</code></td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- TC5 -->
+  <div class="tc-block">
+    <div class="tc-header">TC5</div>
+    <table>
+      <tr><td class="label-col">Nazwa</td><td>TC5: Odrzucenie logowania nieznanego użytkownika i błędnego hasła</td></tr>
+      <tr><td class="label-col">Opis</td><td>Sprawdzenie ochrony logowania przed nieistniejącymi kontami oraz błędnym hasłem</td></tr>
+      <tr><td class="label-col">Warunki wstępne</td><td>Użytkownik nie jest zalogowany</td></tr>
+      <tr><td class="label-col">Dane testowe</td><td><code>nieistnieje@example.com</code> / <code>LosoweHaslo1!</code> oraz poprawny e-mail z hasłem <code>ZleHaslo123</code></td></tr>
+      <tr><td class="label-col">Typ testu</td><td>Negatywny</td></tr>
+    </table>
+    <table>
+      <thead><tr><th style="width:6%;">L.P</th><th style="width:32%;">Opis kroku</th><th style="width:31%;">Oczekiwany rezultat</th><th style="width:31%;">Rzeczywisty rezultat</th></tr></thead>
+      <tbody>
+        <tr><td>1</td><td>Wpisz nieistniejący e-mail i kliknij „Zaloguj się”</td><td>Wyświetlony ogólny komunikat „Nieprawidłowy e-mail lub hasło”</td><td>Wyświetlono oczekiwany komunikat</td></tr>
+        <tr><td>2</td><td>Wpisz poprawny e-mail i błędne hasło, kliknij „Zaloguj się”</td><td>Logowanie odrzucone z tym samym komunikatem (bez ujawniania istnienia konta)</td><td>Wyświetlono oczekiwany komunikat</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- TC6 -->
+  <div class="tc-block">
+    <div class="tc-header">TC6</div>
+    <table>
+      <tr><td class="label-col">Nazwa</td><td>TC6: Pełny CRUD listy zakupów (utworzenie, edycja nazwy i daty, usunięcie)</td></tr>
+      <tr><td class="label-col">Opis</td><td>Weryfikacja operacji tworzenia, odczytu, edycji nazwy/sugerowanej daty oraz usuwania listy</td></tr>
+      <tr><td class="label-col">Warunki wstępne</td><td>Użytkownik jest zalogowany jako właściciel</td></tr>
+      <tr><td class="label-col">Dane testowe</td><td>„Zakupy testowe” (<code>2026-12-30</code>) &rarr; zmiana na „Zakupy zmienione” (<code>2027-01-05</code>)</td></tr>
+      <tr><td class="label-col">Typ testu</td><td>Pozytywny</td></tr>
+    </table>
+    <table>
+      <thead><tr><th style="width:6%;">L.P</th><th style="width:32%;">Opis kroku</th><th style="width:31%;">Oczekiwany rezultat</th><th style="width:31%;">Rzeczywisty rezultat</th></tr></thead>
+      <tbody>
+        <tr><td>1</td><td>Wypełnij formularz nowej listy i kliknij „Utwórz listę”</td><td>Karta „Zakupy testowe” pojawia się w sekcji „Moje listy zakupów”</td><td>Lista pojawiła się na ekranie</td></tr>
+        <tr><td>2</td><td>Kliknij „Edytuj”, zmień nazwę i datę, kliknij „Zapisz zmiany”</td><td>Widoczna nazwa „Zakupy zmienione” i data „5 stycznia 2027”</td><td>Karta zaktualizowała się poprawnie</td></tr>
+        <tr><td>3</td><td>Kliknij „Usuń” i potwierdź okno dialogowe</td><td>Lista zostaje usunięta z widoku i bazy</td><td>Liczba kart o tej nazwie wynosi 0</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- TC7 -->
+  <div class="tc-block">
+    <div class="tc-header">TC7</div>
+    <table>
+      <tr><td class="label-col">Nazwa</td><td>TC7: Dodawanie produktów – popularna pozycja, własny produkt, gramatura i zdjęcie</td></tr>
+      <tr><td class="label-col">Opis</td><td>Sprawdzenie dodawania produktu przez chip z listy popularnych pozycji oraz własnej pozycji ze zdjęciem referencyjnym</td></tr>
+      <tr><td class="label-col">Warunki wstępne</td><td>Użytkownik jest zalogowany jako właściciel</td></tr>
+      <tr><td class="label-col">Dane testowe</td><td>Lista „Zakupy ze zdjęciem”; <code>Chleb</code> (<code>2 szt.</code>); <code>Oliwa z oliwek</code> (<code>500 ml</code> + <code>oliwa.png</code>)</td></tr>
+      <tr><td class="label-col">Typ testu</td><td>Pozytywny</td></tr>
+    </table>
+    <table>
+      <thead><tr><th style="width:6%;">L.P</th><th style="width:32%;">Opis kroku</th><th style="width:31%;">Oczekiwany rezultat</th><th style="width:31%;">Rzeczywisty rezultat</th></tr></thead>
+      <tbody>
+        <tr><td>1</td><td>Utwórz listę „Zakupy ze zdjęciem” i otwórz jej widok szczegółowy</td><td>Wyświetlony tytuł listy i formularz dodawania produktu</td><td>Widok szczegółowy został otwarty</td></tr>
+        <tr><td>2</td><td>Kliknij chip „Chleb”, ustaw ilość <code>2</code>, jednostkę <code>szt.</code>, dodaj</td><td>Pozycja „Chleb – 2 szt.” pojawia się na liście</td><td>Pozycja dodana poprawnie</td></tr>
+        <tr><td>3</td><td>Wpisz „Oliwa z oliwek”, <code>500</code>, <code>ml</code>, dołącz plik <code>oliwa.png</code> i dodaj</td><td>Pozycja wyświetla nazwę, gramaturę i miniaturę zdjęcia</td><td>Wiersz oraz obraz <code>img.item-thumb</code> są widoczne</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- TC8 -->
+  <div class="tc-block">
+    <div class="tc-header">TC8</div>
+    <table>
+      <tr><td class="label-col">Nazwa</td><td>TC8: Oznaczanie zakupu (przekreślenie), edycja oraz usunięcie produktu przez właściciela</td></tr>
+      <tr><td class="label-col">Opis</td><td>Sprawdzenie wizualizacji realizacji zakupu, edycji ilości oraz usuwania pozycji</td></tr>
+      <tr><td class="label-col">Warunki wstępne</td><td>Istnieje lista „Zakupy ze zdjęciem” z produktami z TC7</td></tr>
+      <tr><td class="label-col">Dane testowe</td><td>Zmiana ilości produktu <code>Chleb</code> z <code>2</code> na <code>4</code>; usunięcie <code>Oliwa z oliwek</code></td></tr>
+      <tr><td class="label-col">Typ testu</td><td>Pozytywny</td></tr>
+    </table>
+    <table>
+      <thead><tr><th style="width:6%;">L.P</th><th style="width:32%;">Opis kroku</th><th style="width:31%;">Oczekiwany rezultat</th><th style="width:31%;">Rzeczywisty rezultat</th></tr></thead>
+      <tbody>
+        <tr><td>1</td><td>Zaznacz checkbox przy pozycji „Chleb”</td><td>Atrybut <code>data-purchased="true"</code> i przekreślenie tekstu (<code>line-through</code>)</td><td>Pozycja oznaczona i przekreślona</td></tr>
+        <tr><td>2</td><td>Kliknij „Edytuj” przy „Chleb”, zmień ilość na <code>4</code> i kliknij „Zapisz”</td><td>Wyświetlona zaktualizowana ilość <code>4 szt.</code></td><td>Zaktualizowano na <code>4 szt.</code></td></tr>
+        <tr><td>3</td><td>Kliknij „Usuń” przy „Oliwa z oliwek”</td><td>Produkt znika z listy</td><td>Liczba wierszy dla tej pozycji wynosi 0</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- TC9 -->
+  <div class="tc-block">
+    <div class="tc-header">TC9</div>
+    <table>
+      <tr><td class="label-col">Nazwa</td><td>TC9: Współdzielenie listy i natychmiastowe powiadomienie właściciela w czasie rzeczywistym</td></tr>
+      <tr><td class="label-col">Opis</td><td>Weryfikacja współdzielenia listy i odbioru powiadomienia Socket.IO w osobnym oknie przeglądarki bez odświeżania strony</td></tr>
+      <tr><td class="label-col">Warunki wstępne</td><td>Utworzone dwa niezależne konteksty przeglądarki: właściciel i nowa użytkowniczka (<code>Anna Nowak</code>)</td></tr>
+      <tr><td class="label-col">Dane testowe</td><td>E-mail współdzielącej: <code>anna.e2e.&lt;ts&gt;@example.com</code>; produkt: <code>Chleb</code></td></tr>
+      <tr><td class="label-col">Typ testu</td><td>Pozytywny</td></tr>
+    </table>
+    <table>
+      <thead><tr><th style="width:6%;">L.P</th><th style="width:32%;">Opis kroku</th><th style="width:31%;">Oczekiwany rezultat</th><th style="width:31%;">Rzeczywisty rezultat</th></tr></thead>
+      <tbody>
+        <tr><td>1</td><td>Właściciel otwiera modal „Udostępnij”, wpisuje e-mail Anny i zatwierdza</td><td>Anna pojawia się na liście osób z dostępem</td><td>Udostępnienie zapisane i widoczne</td></tr>
+        <tr><td>2</td><td>Anna otwiera udostępnioną listę i odznacza checkbox przy „Chleb”</td><td>Status produktu zmienia się na niekupiony</td><td>Status zmieniony (<code>data-purchased="false"</code>)</td></tr>
+        <tr><td>3</td><td>Obserwacja okna właściciela (bez odświeżania strony)</td><td>Pojawia się powiadomienie (toast) z imieniem „Anna Nowak” i zaktualizowany stan pozycji</td><td>Toast pojawił się w &lt; 2 s, stan zaktualizował się na żywo</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- TC10 -->
+  <div class="tc-block">
+    <div class="tc-header">TC10</div>
+    <table>
+      <tr><td class="label-col">Nazwa</td><td>TC10: Blokada dodawania, edycji i usuwania produktów przez użytkownika współdzielącego</td></tr>
+      <tr><td class="label-col">Opis</td><td>Weryfikacja ograniczenia uprawnień osoby współdzielącej zarówno w interfejsie UI, jak i na poziomie REST API</td></tr>
+      <tr><td class="label-col">Warunki wstępne</td><td>Anna ma dostęp współdzielący do listy „Zakupy ze zdjęciem”</td></tr>
+      <tr><td class="label-col">Dane testowe</td><td>Próba wysłania <code>POST /api/lists/:id/items</code> z tokenem osoby współdzielącej</td></tr>
+      <tr><td class="label-col">Typ testu</td><td>Negatywny</td></tr>
+    </table>
+    <table>
+      <thead><tr><th style="width:6%;">L.P</th><th style="width:32%;">Opis kroku</th><th style="width:31%;">Oczekiwany rezultat</th><th style="width:31%;">Rzeczywisty rezultat</th></tr></thead>
+      <tbody>
+        <tr><td>1</td><td>Zaloguj się jako Anna i otwórz udostępnioną listę</td><td>Widoczny komunikat o ograniczeniach; brak formularza dodawania oraz przycisków „Edytuj” i „Usuń”</td><td>Komunikat widoczny, brak niedozwolonych kontrolek</td></tr>
+        <tr><td>2</td><td>Wyślij bezpośrednie żądanie <code>POST</code> dodania produktu z tokenem Anny</td><td>Serwer zwraca kod <code>403 Forbidden</code></td><td>Zwrócono HTTP <code>403</code></td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- TC11 -->
+  <div class="tc-block">
+    <div class="tc-header">TC11</div>
+    <table>
+      <tr><td class="label-col">Nazwa</td><td>TC11: Walidacja formularza dodawania produktu – pusta nazwa i niepoprawna ilość</td></tr>
+      <tr><td class="label-col">Opis</td><td>Sprawdzenie, czy formularz produktu blokuje wysyłkę pustej nazwy i niepoprawnej ilości</td></tr>
+      <tr><td class="label-col">Warunki wstępne</td><td>Właściciel znajduje się na stronie szczegółów listy</td></tr>
+      <tr><td class="label-col">Dane testowe</td><td>Pusta nazwa produktu; produkt <code>Masło</code> z ilością <code>0</code></td></tr>
+      <tr><td class="label-col">Typ testu</td><td>Negatywny</td></tr>
+    </table>
+    <table>
+      <thead><tr><th style="width:6%;">L.P</th><th style="width:32%;">Opis kroku</th><th style="width:31%;">Oczekiwany rezultat</th><th style="width:31%;">Rzeczywisty rezultat</th></tr></thead>
+      <tbody>
+        <tr><td>1</td><td>Kliknij „Dodaj produkt” bez wpisywania nazwy</td><td>Komunikat „Nazwa produktu jest wymagana”</td><td>Wyświetlono oczekiwany komunikat</td></tr>
+        <tr><td>2</td><td>Wpisz „Masło”, ilość <code>0</code> i kliknij „Dodaj produkt”</td><td>Komunikat „Ilość musi być większa od zera”</td><td>Wyświetlono oczekiwany komunikat</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h2>3.4. Metoda uruchamiania testów systemowych i wynik wykonania</h2>
+  <h3>Wymagania dla środowiska</h3>
+  <ul>
+    <li>Node.js (&ge; 18), zainstalowane zależności w <code>app/backend</code>, <code>app/frontend</code> i <code>app/e2e</code>.</li>
+    <li>Zbudowany frontend (<code>npm --prefix app run build</code>) oraz przeglądarka Google Chrome lub Chromium dla Playwright.</li>
+  </ul>
+  <h3>Procedura testowania</h3>
+  <pre>npm --prefix app run build
+npm --prefix app/e2e install
+npm --prefix app/e2e test</pre>
+  <p>
+    Wynik ostatniego uruchomienia: <strong>11 passed (13,7 s)</strong> – wszystkie 11 scenariuszy
+    systemowych (<code>TC1</code>–<code>TC11</code>) zakończyło się powodzeniem.
+  </p>
+
+  <!-- SEKCJA 4: TESTY WYDAJNOŚCIOWE -->
+  <div class="page-break"></div>
+  <h1 class="section-title">4. Testy Wydajnościowe</h1>
+
+  <h2>4.1. Użyte narzędzia i konfiguracja obciążenia</h2>
+  <p>
+    Testy wydajnościowe przeprowadzono za pomocą narzędzia <strong>Apache JMeter 5.6.3</strong> w trybie
+    bezinterfejsowym (CLI). W przeciwieństwie do zewnętrznego nagrania ruchu z przeglądarki, plan testu
+    (<code>shopping-list-load.jmx</code>) został skonstruowany bezpośrednio pod rzeczywiste endpointy
+    REST API z wykorzystaniem ekstraktorów <code>JSONPostProcessor</code> (przekazywanie tokenu JWT,
+    <code>listId</code> i <code>itemId</code> między kolejnymi krokami sesji).
+  </p>
+  <table>
+    <thead>
+      <tr>
+        <th style="width: 34%;">Parametr testu</th>
+        <th>Wartość</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr><td>Liczba równoczesnych użytkowników (Threads)</td><td>30</td></tr>
+      <tr><td>Czas rozruchu (Ramp-Up)</td><td>15 s (2 nowych użytkowników / s)</td></tr>
+      <tr><td>Czas trwania testu (Scheduler duration)</td><td>90 s</td></tr>
+      <tr><td>Opóźnienie między żądaniami (Constant Timer)</td><td>250 ms</td></tr>
+      <tr><td>Granulacja agregacji wykresów HTML</td><td>5 s (<code>overall_granularity=5000</code>)</td></tr>
+      <tr><td>Środowisko docelowe</td><td>Serwer produkcyjny Node.js/Express + <code>sql.js</code> (<code>http://127.0.0.1:3001</code>)</td></tr>
+    </tbody>
+  </table>
+
+  <h2>4.2. Scenariusz testowy</h2>
+  <p>Każdy wirtualny użytkownik wykonywał w pętli pełny cykl pracy z aplikacją:</p>
+  <ol>
+    <li><code>POST /api/auth/login</code> – uwierzytelnienie i ekstrakcja tokenu JWT (z asercją HTTP 200).</li>
+    <li><code>GET /api/lists</code> – pobranie listy wszystkich list użytkownika.</li>
+    <li><code>POST /api/lists</code> – utworzenie nowej listy zakupów i ekstrakcja <code>listId</code>.</li>
+    <li><code>POST /api/lists/{id}/items</code> – dodanie produktu i ekstrakcja <code>itemId</code>.</li>
+    <li><code>PATCH /api/lists/{id}/items/{itemId}/toggle</code> – oznaczenie produktu jako kupionego.</li>
+    <li><code>GET /api/lists/{id}</code> – pobranie szczegółów listy z produktami.</li>
+    <li><code>DELETE /api/lists/{id}</code> – usunięcie utworzonej listy (utrzymanie stałego rozmiaru bazy).</li>
+  </ol>
+
+  <h2>4.3. Zbiorcze wyniki pomiarów</h2>
+  <p>Poniższa tabela przedstawia rzeczywiste wartości wygenerowane przez JMetera w pliku <code>html/statistics.json</code>.</p>
+  <table class="small-table">
+    <thead>
+      <tr>
+        <th>Operacja (Sampler)</th>
+        <th class="num">Próbki</th>
+        <th class="num">Błędy</th>
+        <th class="num">Średnia [ms]</th>
+        <th class="num">Mediana [ms]</th>
+        <th class="num">Min [ms]</th>
+        <th class="num">Max [ms]</th>
+        <th class="num">p95 [ms]</th>
+        <th class="num">Throughput [req/s]</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr><td>1. POST /api/auth/login</td><td class="num">700</td><td class="num">0,00%</td><td class="num">337,1</td><td class="num">315,0</td><td class="num">104</td><td class="num">998</td><td class="num">665,9</td><td class="num">7,80</td></tr>
+      <tr><td>2. GET /api/lists</td><td class="num">696</td><td class="num">0,00%</td><td class="num">229,7</td><td class="num">198,0</td><td class="num">3</td><td class="num">866</td><td class="num">637,1</td><td class="num">7,79</td></tr>
+      <tr><td>3. POST /api/lists</td><td class="num">690</td><td class="num">0,00%</td><td class="num">252,1</td><td class="num">216,0</td><td class="num">2</td><td class="num">961</td><td class="num">601,6</td><td class="num">7,75</td></tr>
+      <tr><td>4. POST /api/lists/{id}/items</td><td class="num">687</td><td class="num">0,00%</td><td class="num">268,8</td><td class="num">223,0</td><td class="num">2</td><td class="num">1222</td><td class="num">641,0</td><td class="num">7,74</td></tr>
+      <tr><td>5. PATCH /api/lists/{id}/items/{itemId}/toggle</td><td class="num">684</td><td class="num">0,00%</td><td class="num">252,6</td><td class="num">216,0</td><td class="num">2</td><td class="num">953</td><td class="num">647,0</td><td class="num">7,74</td></tr>
+      <tr><td>6. GET /api/lists/{id}</td><td class="num">679</td><td class="num">0,00%</td><td class="num">253,5</td><td class="num">216,0</td><td class="num">1</td><td class="num">960</td><td class="num">647,0</td><td class="num">7,69</td></tr>
+      <tr><td>7. DELETE /api/lists/{id}</td><td class="num">673</td><td class="num">0,00%</td><td class="num">264,1</td><td class="num">220,0</td><td class="num">2</td><td class="num">908</td><td class="num">653,0</td><td class="num">7,65</td></tr>
+      <tr><th>Łącznie (Total)</th><th class="num">4 809</th><th class="num">0,00%</th><th class="num">265,6</th><th class="num">221,0</th><th class="num">1</th><th class="num">1222</th><th class="num">647,0</th><th class="num">53,55</th></tr>
+    </tbody>
+  </table>
+
+  <div class="page-break"></div>
+  <h2>4.4. Wykresy z raportu HTML JMeter</h2>
+
+  <div class="chart-block">
+    <h3>Czasy odpowiedzi</h3>
+    <img src="screenshots/perf-response-times.png" alt="Response Times Over Time" />
+  </div>
+
+  <div class="chart-block">
+    <h3>Przepustowość łącza w czasie</h3>
+    <img src="screenshots/perf-bytes-throughput.png" alt="Bytes Throughput Over Time" />
+  </div>
+
+  <div class="chart-block">
+    <h3>Opóźnienie w czasie</h3>
+    <img src="screenshots/perf-latencies.png" alt="Latencies Over Time" />
+  </div>
+
+  <div class="chart-block">
+    <h3>Ilość otrzymanych odpowiedzi na sekundę</h3>
+    <img src="screenshots/perf-codes-per-sec.png" alt="Codes Per Second" />
+  </div>
+
+  <div class="chart-block">
+    <h3>Ilość transakcji na sekundę</h3>
+    <img src="screenshots/perf-transactions-per-sec.png" alt="Transactions Per Second" />
+  </div>
+
+  <div class="chart-block">
+    <h3>Dystrybucja czasów odpowiedzi</h3>
+    <img src="screenshots/perf-response-dist.png" alt="Response Time Distribution" />
+  </div>
+
+  <div class="page-break"></div>
+  <h2>4.5. Wnioski z testów wydajnościowych i interpretacja</h2>
+  <ul>
+    <li>Aplikacja zachowała pełną stabilność pod obciążeniem 30 równoczesnych użytkowników: przez 90 sekund obsłużono <strong>4 809 żądań bez ani jednego błędu (0,00%)</strong> ze średnią przepustowością <strong>53,55 żąd./s</strong>.</li>
+    <li>Wyraźnym wąskim gardłem jest endpoint <strong><code>POST /api/auth/login</code></strong> (średnio 337,1 ms, mediana 315 ms, minimum 104 ms). Wynika to z użycia synchronicznej funkcji <code>bcrypt.compareSync</code> (koszt 10), która intensywnie obciąża CPU i chwilowo blokuje jednowątkową pętlę zdarzeń Node.js.</li>
+    <li>Efekt kolejkowania na pętli zdarzeń widać bezpośrednio w pozostałych endpointach CRUD: minimalne czasy odpowiedzi wynoszą <strong>1–3 ms</strong>, podczas gdy mediana rośnie do <strong>198–223 ms</strong> (p95 ok. 602–653 ms), gdy żądania czekają na zakończenie weryfikacji haseł innych wątków.</li>
+    <li>Po początkowej fazie rozruchu (pierwsze 15 s ramp-up) przepustowość oraz czasy odpowiedzi ustabilizowały się na równym poziomie bez trendu narastającej degradacji lub wycieku pamięci.</li>
+    <li><strong>Rekomendacja:</strong> zastąpienie <code>bcrypt.compareSync</code> / <code>hashSync</code> wersjami asynchronicznymi (wykonywanymi w puli wątków <code>libuv</code>), dodanie limitu prób logowania (rate limiting) oraz w przypadku wdrożenia wieloinstancyjnego migracja z lokalnej bazy <code>sql.js</code> na PostgreSQL z pulą połączeń.</li>
+  </ul>
+
+  <h2>4.6. Artefakty i reprodukowanie wyników</h2>
+  <p>W katalogu <code>Raport_z_Testowania/performance-tests/</code> zapisane zostały następujące pliki:</p>
+  <ol>
+    <li><code>shopping-list-load.jmx</code> – kompletny plan testu JMeter 5.6.3.</li>
+    <li><code>results.jtl</code> – surowe wyniki wszystkich 4 809 próbek (760 KB).</li>
+    <li><code>jmeter.log</code> – log z uruchomienia testu.</li>
+    <li><code>html/</code> – interaktywny raport dashboard HTML (<code>index.html</code>, <code>statistics.json</code>, wykresy).</li>
+  </ol>
+  <pre># Uruchomienie testu i wygenerowanie raportu HTML (po wcześniejszym usunięciu katalogu html/)
+DB_PATH=/tmp/perf-shopping.db node app/backend/seed.js --force
+PORT=3001 DB_PATH=/tmp/perf-shopping.db node app/backend/src/server.js
+
+jmeter -n -t Raport_z_Testowania/performance-tests/shopping-list-load.jmx \
+  -l Raport_z_Testowania/performance-tests/results.jtl \
+  -j Raport_z_Testowania/performance-tests/jmeter.log \
+  -e -o Raport_z_Testowania/performance-tests/html \
+  -Jjmeter.reportgenerator.overall_granularity=5000</pre>
+  <p><strong>Wymagania środowiskowe:</strong> Apache JMeter w wersji 5.6.3 (lub kompatybilnej 5.x) oraz Java 17+.</p>
+
+  <!-- SEKCJA 5: TESTY BEZPIECZEŃSTWA -->
+  <div class="page-break"></div>
+  <h1 class="section-title">5. Testy Bezpieczeństwa</h1>
+
+  <h2>5.1. Użyte narzędzia i procedura testowania</h2>
+  <p>
+    Audyt bezpieczeństwa wykonano przy użyciu narzędzia <strong>OWASP Zed Attack Proxy (ZAP) 2.17.1</strong>
+    uruchomionego w oficjalnym kontenerze Docker (<code>ghcr.io/zaproxy/zaproxy:stable</code>).
+    Testowana była aplikacja w trybie produkcyjnym (zbudowany statyczny bundle React serwowany przez Express
+    pod adresem <code>http://127.0.0.1:3001</code>).
+  </p>
+  <p>Wykonano dwa niezależne skany:</p>
+  <ul>
+    <li><strong>Skan pasywny / baseline</strong> (<code>zap-baseline.py</code>) – wykrył 6 ostrzeżeń pasywnych (w tym informacyjne <code>Modern Web Application</code>), 56 reguł zakończyło się wynikiem PASS, 0 błędów krytycznych.</li>
+    <li><strong>Pełny skan aktywny z AJAX spiderem</strong> (<code>zap-full-scan.py -j -m 2</code>) – automatyczna eksploracja aplikacji SPA oraz aktywne testy wstrzyknięć (SQLi, XSS, Path Traversal, XXE, Command Injection i inne). Spośród wszystkich reguł <strong>109 zakończyło się wynikiem PASS</strong>, <strong>0 błędów High/Critical</strong> oraz <strong>5 ostrzeżeń konfiguracyjnych</strong> (3 średnie, 2 niskie) i 2 wpisy informacyjne.</li>
+  </ul>
+
+  <h2>5.2. Podsumowanie wyników skanu OWASP ZAP</h2>
+  <img src="screenshots/zap-summary.png" alt="Podsumowanie raportu OWASP ZAP" class="zap-img" />
+
+  <h2>5.3. Interpretacja wykrytych alertów</h2>
+  <table>
+    <thead>
+      <tr>
+        <th style="width: 31%;">Alert OWASP ZAP</th>
+        <th style="width: 11%;">Ryzyko</th>
+        <th>Znaczenie i zalecane działanie naprawcze</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>Content Security Policy (CSP) Header Not Set</strong></td>
+        <td><span class="badge-med">Medium</span></td>
+        <td>Brak nagłówka <code>Content-Security-Policy</code> utrudnia ograniczenie źródeł skryptów, stylów i osadzania strony (dodatkowa warstwa ochrony przed XSS i clickjackingiem). Zalecenie: ustawić ścisłą politykę CSP (np. przez middleware <code>helmet</code>).</td>
+      </tr>
+      <tr>
+        <td><strong>Cross-Domain Misconfiguration</strong></td>
+        <td><span class="badge-med">Medium</span></td>
+        <td>Domyślna konfiguracja middleware <code>cors()</code> wysyła nagłówek <code>Access-Control-Allow-Origin: *</code>. W środowisku produkcyjnym należy zawęzić listę dozwolonych domen wyłącznie do własnego frontendu.</td>
+      </tr>
+      <tr>
+        <td><strong>Missing Anti-clickjacking Header</strong></td>
+        <td><span class="badge-med">Medium</span></td>
+        <td>Brak nagłówka <code>X-Frame-Options</code> lub dyrektywy <code>frame-ancestors</code> w CSP pozwala osadzić aplikację w obcym elemencie <code>&lt;iframe&gt;</code> (ryzyko ataku typu <em>clickjacking</em>). Zalecenie: ustawić <code>X-Frame-Options: DENY</code> lub <code>frame-ancestors 'none'</code>.</td>
+      </tr>
+      <tr>
+        <td><strong>Server Leaks Information via "X-Powered-By"</strong></td>
+        <td><span class="badge-low">Low</span></td>
+        <td>Express domyślnie zwraca nagłówek <code>X-Powered-By: Express</code>, ułatwiając rozpoznanie technologii serwera. Zalecenie: dodać <code>app.disable('x-powered-by')</code> lub użyć <code>helmet()</code>.</td>
+      </tr>
+      <tr>
+        <td><strong>X-Content-Type-Options Header Missing</strong></td>
+        <td><span class="badge-low">Low</span></td>
+        <td>Brak nagłówka <code>X-Content-Type-Options: nosniff</code> umożliwia niektórym przeglądarkom zgadywanie typu MIME zasobów (ryzyko MIME-sniffing). Zalecenie: włączyć <code>nosniff</code> dla wszystkich odpowiedzi.</td>
+      </tr>
+      <tr>
+        <td><strong>Modern Web Application</strong> / <strong>User Agent Fuzzer</strong></td>
+        <td>Info</td>
+        <td>Wpisy wyłącznie informacyjne – ZAP rozpoznał architekturę SPA oraz przeprowadził testy z różnymi nagłówkami <code>User-Agent</code> bez wykrycia nieprawidłowości.</td>
+      </tr>
+    </tbody>
+  </table>
+  <p>
+    <strong>Kluczowy wniosek:</strong> żadna z poważnych klas podatności z listy OWASP Top 10
+    (SQL Injection, Reflected/Stored/DOM XSS, Path Traversal, Remote OS Command Injection, XXE,
+    ujawnianie śladów stosu błędów) nie wystąpiła. Wszystkie zapytania SQL są parametryzowane, hasła są
+    hashowane algorytmem bcrypt, a React automatycznie escapuje dane wyjściowe w DOM. Wykryte problemy
+    mają charakter wyłącznie konfiguracyjny (brak utwardzających nagłówków HTTP i zbyt szeroki CORS)
+    i można je usunąć kilkoma liniami konfiguracji.
+  </p>
+
+  <h2>5.4. Artefakty testów bezpieczeństwa</h2>
+  <p>W katalogu <code>Raport_z_Testowania/security-tests/</code> znajdują się pełne raporty HTML:</p>
+  <ul>
+    <li><code>ZAP-BASELINE-SCAN.html</code> – wynik skanu pasywnego (<code>zap-baseline.py</code>).</li>
+    <li><code>ZAP-FULL-SCAN.html</code> – pełny wynik skanu aktywnego z AJAX spiderem (<code>zap-full-scan.py</code>).</li>
+  </ul>
+  <p><strong>Wymagania środowiskowe:</strong> Docker (obraz <code>ghcr.io/zaproxy/zaproxy:stable</code>) lub lokalna instalacja OWASP ZAP.</p>
+
+  <!-- SEKCJA 6: PODSUMOWANIE I ZALECENIA -->
+  <div class="page-break"></div>
+  <h1 class="section-title">6. Podsumowanie i zalecenia dla zespołu deweloperskiego</h1>
+  <p>
+    Przeprowadzony cykl testów potwierdził, że aplikacja „Lista Zakupów” spełnia założenia specyfikacji
+    z laboratorium nr 1: 58/58 testów jednostkowych i integracyjnych oraz 11/11 testów systemowych E2E
+    zakończyło się powodzeniem (łączne pokrycie linii 85,01%), serwer API obsłużył 4 809 żądań pod
+    obciążeniem bez błędów, a skan OWASP ZAP nie wykazał żadnych luk wysokiego lub krytycznego ryzyka.
+  </p>
+
+  <table>
+    <thead>
+      <tr>
+        <th style="width: 13%;">Priorytet</th>
+        <th style="width: 19%;">Obszar</th>
+        <th style="width: 31%;">Zidentyfikowana kwestia</th>
+        <th>Zalecane działanie</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>Wysoki</strong></td>
+        <td>Bezpieczeństwo</td>
+        <td>Brak nagłówków CSP, <code>X-Frame-Options</code>, <code>X-Content-Type-Options</code> oraz otwarty CORS (<code>*</code>).</td>
+        <td>Dodać middleware <code>helmet</code>, wyłączyć <code>X-Powered-By</code> oraz ograniczyć <code>cors({ origin: ... })</code> do domeny aplikacji.</td>
+      </tr>
+      <tr>
+        <td><strong>Średni</strong></td>
+        <td>Wydajność</td>
+        <td>Synchroniczny <code>bcrypt.compareSync</code> blokuje pętlę zdarzeń przy logowaniu (mediana 315 ms przy 30 użytkownikach).</td>
+        <td>Zmienić wywołania na asynchroniczne (<code>bcrypt.compare</code> / <code>bcrypt.hash</code>) i dodać rate limiting na <code>/api/auth/*</code>.</td>
+      </tr>
+      <tr>
+        <td><strong>Średni</strong></td>
+        <td>Skalowalność</td>
+        <td>Lokalny plik SQLite (<code>sql.js</code>) dobrze sprawdza się w jednej instancji, ale nie wspiera wielu replik serwera.</td>
+        <td>Przy wdrożeniu produkcyjnym przenieść warstwę trwałości na PostgreSQL z pulą połączeń oraz dodać indeksy pod obciążone zapytania.</td>
+      </tr>
+      <tr>
+        <td><strong>Niski</strong></td>
+        <td>Bezpieczeństwo</td>
+        <td>Stały domyślny sekret JWT w przypadku braku zmiennej środowiskowej <code>JWT_SECRET</code>.</td>
+        <td>W trybie <code>NODE_ENV=production</code> wymusić ustawienie silnego losowego klucza środowiskowego.</td>
+      </tr>
+      <tr>
+        <td><strong>Niski</strong></td>
+        <td>Jakość testów</td>
+        <td>Niższe pokrycie jednostkowe komponentów pomocniczych frontendu (<code>75,13%</code> linii).</td>
+        <td>Dodać testy jednostkowe dla <code>ShareModal</code> i <code>ShoppingListCard</code> oraz zintegrować uruchamianie testów z CI (np. GitHub Actions).</td>
+      </tr>
+    </tbody>
+  </table>
+
+</body>
+</html>

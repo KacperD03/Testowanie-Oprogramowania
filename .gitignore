@@ -1,0 +1,17 @@
+node_modules/
+**/node_modules/
+*.db
+*.db-journal
+*.sqlite
+*.sqlite3
+app/backend/uploads/*
+!app/backend/uploads/.gitkeep
+app/frontend/dist/
+app/backend/coverage/
+app/frontend/coverage/
+app/e2e/test-results/
+app/e2e/playwright-report/
+.DS_Store
+*.log
+!Raport_z_Testowania/performance-tests/jmeter.log
+report-src/screenshots/
